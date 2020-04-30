@@ -7,7 +7,7 @@ Before using, the tool expects the user to have the following set up:
 * An IO List in Excel format.
 
 ## Templating Guidelines
-As stated above, a template should be made for each IO Type in the IO List. For now, each template must be named exactly the name of the IO Type that it represents. In the future, there will be a feature that allows this mapping to be modified.
+As stated above, a template should be made for each IO Type in the IO List. For now, each template must be named exactly the name of the IO Type that it represents. In the future, there will be a feature that allows this mapping to be modified. Please see the [Template Mapping Concept section](https://github.com/snhardin/LoopCheckTool/wiki/User-Guide#template-mapping-concept) of this document for examples.
 
 To pull information from the IO List into the template, `DOCPROPERTY` fields that are named exactly after the Columns that they're supposed to pull from must be used. For example, if a field in the template is named "AlarmHi", then it will pull from the "AlarmHi" column in the IO List. Fields are used so that 100% of the formatting is retained from the template.
 
@@ -40,7 +40,7 @@ The tool determines what template to use based on the configured key column. The
 
 **Full example:**
 
-Suppose a snippet of my IO List looks like so:
+Suppose a snippet of an IO List looks like so:
 
 | Tag Name                               | IO Type | Description           | ... |
 | -------------------------------------- | ------- | --------------------- | --- |
@@ -49,4 +49,4 @@ Suppose a snippet of my IO List looks like so:
 | AMER.SOUTHEAST.RDU.MACHINE_01.INPUT_01 | DO      | Machine 1 Input 1     | ... |
 | ...                                    | ...     | ...                   | ... |
 
-If I set my Key column to "IO Type" and generate a document, then the tool will use `AI.docx` for the `AMER.SOUTHEAST.RDU.MACHINE_01.ATTR_01` and `AMER.SOUTHEAST.RDU.MACHINE_01.ATTR_02` tags. Then it will use `DO.docx` for the `AMER.SOUTHEAST.RDU.MACHINE_01.INPUT_01` tag.
+If the Key column is set to "IO Type" and the user proceeds to generate a document, the tool will use `AI.docx` for the `AMER.SOUTHEAST.RDU.MACHINE_01.ATTR_01` and `AMER.SOUTHEAST.RDU.MACHINE_01.ATTR_02` tags. Then it will use `DO.docx` for the `AMER.SOUTHEAST.RDU.MACHINE_01.INPUT_01` tag.
